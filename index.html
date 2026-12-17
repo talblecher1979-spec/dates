@@ -342,12 +342,12 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   <div class="wrap qgrid">
     <div>
       <h2>שאלות לחיבור</h2>
-      <p class="lead">קלפי שיח לשניכם, בארבעה סבבים: היכרות, עומק, קרבה והורות.</p>
+      <p class="lead"><span class="qn"></span> קלפי שיח לשניכם, בארבעה סבבים: היכרות, עומק, קרבה והורות.</p>
       <details class="how">
         <summary>איך משחקים</summary>
         <p>מושכים קלף והופכים אותו. מי שרוצה מתחיל לענות, ואז השני. מקשיבים עד הסוף, בלי לתקן ובלי לפתור. מותר לדלג על קלף, ומותר לעצור באמצע. אין תשובה נכונה, ולא צריך להסכים.</p>
       </details>
-      <button class="shuf" data-deck="all">לערבב את כל הקלפים</button>
+      <button class="shuf" data-deck="all">לערבב את כל <span class="qn"></span> הקלפים</button>
       <p class="pick">או לבחור סבב:</p>
       <div class="topics" id="topics"></div>
     </div>
@@ -642,6 +642,7 @@ document.addEventListener('click',e=>{
   else if(h.includes('instagram'))track('link/instagram','לחיצה: אינסטגרם');
 });
 $('ideaForm').addEventListener('submit',()=>{if($('idea').value.trim())track('ideas/saved','רעיון נשמר')},true);
+document.querySelectorAll('.qn').forEach(e=>e.textContent=Q.flat().length);
 drawTonight();drawChips();drawCards();drawDeck();drawNotes();updateSend();
 }
 </script>
