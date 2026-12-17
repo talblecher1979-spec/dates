@@ -581,7 +581,7 @@ function drawDeck(){
   $('cardIn').innerHTML=`<div class="face back" style="--c:${c};color:${t}"><div class="frame"><div class="disc"><img src="logo-mark.png" alt=""></div><b>שאלות לחיבור</b><hr><span>${RN[r]}</span><small>הקישו כדי להפוך</small></div></div>
   <div class="face front" style="--c:${c};--k:${k}"><div class="lbl">${RN[r]}</div><div class="qt">${Q[r][i]}</div><img src="logo.png" alt="טל בלכר, ייעוץ זוגי"></div>`;
   $('dnext').textContent='הקלף הבא';$('dskip').disabled=false;
-  $('dhint').textContent=flipped?'אפשר גם להחליק את הקלף הצידה':'הקישו על הקלף כדי לגלות את השאלה';
+  $('dhint').textContent=flipped?'':'הקישו על הקלף כדי לגלות את השאלה';
 }
 function nextCard(){if(st.pos>=st.order.length){setDeck(st.deck);return}st.pos++;flipped=st.pos<st.order.length;drawDeck();save()}
 const sample=[['זוג מהקהילה','דייט מרפסת: נרות, אוכל שמזמינים, מוניטור ביד, ויושבים בחוץ כאילו יצאנו.'],['זוג מהקהילה','אנחנו מאוד אוהבים לראות סרטים בסלון. כל פעם מישהו אחר בוחר. לא תמיד מצליחים, אבל מאוד נהנים.']];
