@@ -587,9 +587,35 @@ $('ideaForm').addEventListener('submit',e=>{e.preventDefault();const t=$('idea')
 $('idea').addEventListener('input',updateSend);
 addEventListener('claude:export',e=>e.detail.setRows('#grid',dates.map(d=>({'דייט':d.title,'מתאים ל':moodTxt(d),'כוח':enTxt(d),'זמן':d.time,'עשינו':st.done[d.id]?'כן':'לא','דירוג':st.rate[d.id]||''}))));
 
+// --- analytics (GoatCounter) ---
+const track=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:title||path,event:true})}catch(e){}};
+const dt=id=>(dates.find(d=>d.id===id)||{}).title||id;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('a,button');if(!b)return;
+  const h=b.getAttribute('href')||'';
+  if(b.dataset.en||b.dataset.mo){if(st.en&&st.mo)track(`tonight/${st.en}-${st.mo}`,`שאלון: ${['','מעט כוח','קצת כוח','יש כוח'][st.en]} · ${MO.find(x=>x[0]===st.mo)[1]}`)}
+  else if(b.id==='altBtn')track('tonight/another','שאלון: תנו לנו אחר');
+  else if(b.dataset.go&&b.closest('#pick'))track('tonight/open-card',`שאלון: לכרטיס המלא (${dt(b.dataset.go)})`);
+  else if(b.id==='flip'){if(flipped&&st.pos<st.order.length)track(`cards/flip-round-${st.order[st.pos][0]+1}`,`קלף נהפך: ${RN[st.order[st.pos][0]]}`)}
+  else if(b.dataset.deck)track(`cards/deck-${b.dataset.deck}`,b.dataset.deck==='all'?'קלפים: ערבוב כל הקלפים':`קלפים: בחירת ${RN[+b.dataset.deck]}`);
+  else if(b.id==='dbreath')track('cards/breath','קלפים: רגע לנשימה');
+  else if(b.id==='bStop')track('cards/stop','קלפים: עוצרים להיום');
+  else if(b.id==='dskip')track('cards/skip','קלפים: דילוג');
+  else if(b.id==='dnext'&&st.pos>=st.order.length)track('cards/finished','קלפים: סיימו חפיסה');
+  else if(b.dataset.done){if(st.done[b.dataset.done])track(`dates/done-${b.dataset.done}`,`עשינו: ${dt(b.dataset.done)}`)}
+  else if(b.dataset.rate)track(`dates/rate-${b.dataset.rate}-${b.dataset.n}`,`דירוג ${b.dataset.n}: ${dt(b.dataset.rate)}`);
+  else if(b.dataset.f&&b.dataset.f!=='all')track(`dates/filter-${b.dataset.f}`,`סינון: ${b.textContent}`);
+  else if(h.includes('chat.whatsapp.com'))track('link/join-group','לחיצה: הצטרפות לקבוצה');
+  else if(h.includes('padlet.com'))track('link/padlet','לחיצה: לוח הפאדלט');
+  else if(h.startsWith('tel:'))track('link/phone','לחיצה: טלפון');
+  else if(h.includes('wa.me'))track('link/whatsapp','לחיצה: ווטסאפ לטל');
+  else if(h.includes('instagram'))track('link/instagram','לחיצה: אינסטגרם');
+});
+$('ideaForm').addEventListener('submit',()=>{if($('idea').value.trim())track('ideas/saved','רעיון נשמר')},true);
 drawTonight();drawChips();drawCards();drawDeck();drawNotes();updateSend();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script data-goatcounter="https://talblecher-dates.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
