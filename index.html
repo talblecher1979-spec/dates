@@ -529,7 +529,7 @@ function drawTonight(){
   const hit=st.mo.filter(k=>d.m.includes(k));
   const fit=hit.length?`מתאים לערב עם ${E[1]==='יש כוח'?'כוח':E[1]+' כוח'}, ${hit.map(k=>WHY[k]).join(' ו')}`:`לא בדיוק מה שבחרתם, אבל מתאים לכוח שיש לכם`;
   P.innerHTML=`<div class="fit">ההצעה שלי להערב · ${fit}</div><div class="ico">${svg(d.icon)}</div><h3>${d.title}</h3><p>${d.desc}</p><p style="font-size:15px">זמן: ${d.time}</p>
-  <div class="pick-actions"><button class="btn" data-go="${d.id}">לכרטיס המלא</button><button class="btn line" id="altBtn">תנו לנו אחר</button></div>`;
+  <div class="pick-actions"><button class="btn" data-go="${d.id}">לכרטיס המלא</button><button class="btn line" id="altBtn">תני לנו אחר</button></div>`;
   P.classList.remove('pop');void P.offsetWidth;P.classList.add('pop');
 }
 function drawChips(){
@@ -623,7 +623,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('a,button');if(!b)return;
   const h=b.getAttribute('href')||'';
   if(b.dataset.en||b.dataset.mo){if(st.en&&st.mo.length){const ms=MO.filter(x=>st.mo.includes(x[0]));track(`tonight/${st.en}-${ms.map(x=>x[0]).join('+')}`,`שאלון: ${['','מעט כוח','קצת כוח','יש כוח'][st.en]} · ${ms.map(x=>x[1]).join(' + ')}`)}}
-  else if(b.id==='altBtn')track('tonight/another','שאלון: תנו לנו אחר');
+  else if(b.id==='altBtn')track('tonight/another','שאלון: תני לנו אחר');
   else if(b.dataset.go&&b.closest('#pick'))track('tonight/open-card',`שאלון: לכרטיס המלא (${dt(b.dataset.go)})`);
   else if(b.id==='flip'){if(flipped&&st.pos<st.order.length)track(`cards/flip-round-${st.order[st.pos][0]+1}`,`קלף נהפך: ${RN[st.order[st.pos][0]]}`)}
   else if(b.dataset.deck)track(`cards/deck-${b.dataset.deck}`,b.dataset.deck==='all'?'קלפים: ערבוב כל הקלפים':`קלפים: בחירת ${RN[+b.dataset.deck]}`);
