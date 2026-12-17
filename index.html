@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ערכת דייטים ביתיים</title>
+<meta name="claude:search" content="ערכה דיגיטלית לדייטים ביתיים לזוגות אחרי לידה: שאלון קצר של שתי שאלות שמציע דייט לפי הכוח ומה שמתחשק, כרטיסי דייט עם מתכונים, סימון ודירוג, וחפיסת קלפי שיח שמתהפכים עם לוגו. עיצוב חם בצבעי אפרסק וטורקיז עם איור של סלון בערב. דומה לחוברת פעילויות זוגית או לאתר תוכן של יועצת זוגית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff9f5,#10252b);
+--panel:light-dark(#ffffff,#173239);
+--ink:light-dark(#33393b,#f3ece6);
+--soft:light-dark(#5d6466,#bfc9c9);
+--teal:light-dark(#2d6b7f,#7fc1d3);
+--teal-deep:#2d6b7f;
+--coral:light-dark(#e2725c,#f2957f);
+--coral-bg:#ee826d;
+--sand:light-dark(#f6e6dc,#22404a);
+--line:light-dark(#efe2d9,#2a4a53);
+--q1:light-dark(#e8f3f8,#1b3a46);--q2:light-dark(#e6f4ec,#1c3a33);--q3:light-dark(#fdf4dc,#3a3524);--q4:light-dark(#fde9e4,#40292a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Assistant",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Varela Round","Assistant",sans-serif;font-weight:400;line-height:1.15;margin:0;color:var(--teal)}
+h2{font-size:clamp(28px,4.4vw,42px)}
+h3{font-size:22px}
+p{margin:0 0 .8em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{color:var(--soft);font-size:18px;max-width:62ch}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Varela Round";color:var(--teal);font-size:19px;white-space:nowrap}
+.brand small{display:block;font-family:"Assistant";font-size:13px;color:var(--soft)}
+nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto}
+nav a{text-decoration:none;padding:8px 12px;border-radius:99px;font-weight:600;font-size:15px;white-space:nowrap;color:var(--soft)}
+nav a:hover{background:var(--sand);color:var(--ink)}
+@media(max-width:760px){nav{display:none}}
+.tel{white-space:nowrap;font-weight:700;color:var(--teal);text-decoration:none;font-size:15px}
+
+/* hero */
+.hero{background:var(--teal-deep);color:#fff;padding:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;min-height:min(78vh,620px);padding-block:48px}
+.hero h1{color:#fff;font-size:clamp(36px,5.6vw,58px);line-height:1.05}
+.hero p{color:#dcecf0;font-size:19px;max-width:34ch;margin-top:18px}
+.hero svg{width:100%;height:auto;display:block}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:99px;border:0;font-weight:700;font-size:17px;text-decoration:none;background:var(--coral-bg);color:#fff;box-shadow:0 6px 18px rgb(238 130 109/.35)}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.55)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:36px 0}.hero svg{max-width:520px;margin:0 auto}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step b{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--coral-bg);color:#fff;font-family:"Varela Round";font-size:20px}
+.step h3{font-size:20px;margin-bottom:4px}
+.step p{color:var(--soft);font-size:16px;margin:0}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* tonight */
+.tonight{background:var(--panel);border-block:1px solid var(--line)}
+.tn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:820px){.tn{grid-template-columns:1fr;gap:28px}}
+.ask{margin-top:26px}
+.ask h3{font-size:20px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.ask h3 b{width:30px;height:30px;border-radius:50%;background:var(--coral-bg);color:#fff;display:grid;place-items:center;font-size:15px;font-family:"Assistant"}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{min-height:52px;padding:10px 20px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:16px;display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:start}
+.opts button small{font-weight:400;font-size:13px;color:var(--soft)}
+.opts button[aria-pressed=true]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+.opts button[aria-pressed=true] small{color:#d6e8ed}
+.pick-card{background:var(--bg);border-radius:26px;border:1px solid var(--line);padding:28px;min-height:330px;display:flex;flex-direction:column;position:sticky;top:90px}
+.pick-card .wait{margin:auto;text-align:center;color:var(--soft);max-width:28ch}
+.pick-card .wait img{width:120px;height:auto;display:block;margin:0 auto 14px;opacity:.9}
+.pick-card .fit{font-size:15px;font-weight:700;color:var(--coral);margin-bottom:12px}
+.pick-card .ico{width:64px;height:64px;margin-bottom:14px}
+.pick-card .ico svg{width:34px;height:34px}
+.pick-card h3{font-size:clamp(24px,3vw,30px);margin-bottom:8px}
+.pick-card p{color:var(--soft)}
+.pick-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:14px}
+.pick-actions .btn{flex:1 1 160px}
+.btn.line{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.pick-card.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+
+/* cards */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:28px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+.progress{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--soft);font-size:15px}
+.progress .track{width:160px;height:10px;border-radius:99px;background:var(--sand);overflow:hidden}
+.progress .fill{height:100%;background:var(--coral-bg);border-radius:99px;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.card{background:var(--panel);border-radius:22px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .25s,transform .25s;scroll-margin-top:90px}
+.card:hover{box-shadow:0 14px 34px rgb(45 107 127/.12)}
+.card.flash{animation:flash 1.4s}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--coral-bg)}}
+.card .top{display:flex;align-items:center;gap:14px;padding:22px 22px 0}
+.ico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--sand);color:var(--teal)}
+.ico svg{width:28px;height:28px}
+.tag{font-size:13px;font-weight:700;color:var(--coral)}
+.card h3{font-size:21px;margin-top:2px}
+.card .body{padding:14px 22px 18px;flex:1}
+.card .body>p{color:var(--soft)}
+.box{background:var(--sand);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:15.5px}
+.box h4{margin:0 0 6px;font-size:16px;color:var(--coral)}
+.box ol{margin:6px 0 0;padding-inline-start:20px}
+.box p:last-child{margin:0}
+.meta{display:flex;gap:14px;font-size:14px;color:var(--soft);margin-bottom:10px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 10px 22px;border-top:1px solid var(--line)}
+.check{display:flex;align-items:center;gap:8px;border:0;background:none;font-weight:700;font-size:15px;min-height:44px;padding:0 6px;color:var(--soft)}
+.check i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px}
+.check[aria-pressed=true]{color:var(--teal)}
+.check[aria-pressed=true] i{background:var(--teal-deep);border-color:var(--teal-deep)}
+.hearts{display:flex}
+.hearts button{border:0;background:none;width:34px;height:44px;padding:0;display:grid;place-items:center;color:var(--line)}
+.hearts button.on{color:var(--coral-bg)}
+.hearts svg{width:22px;height:22px}
+.q-open{width:100%;margin-top:12px}
+
+/* questions deck */
+.qband{background:var(--teal-deep);color:#fff}
+.qband h2{color:#fff}
+.qband .lead{color:#d6e8ed}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:820px){.qgrid{grid-template-columns:1fr}}
+.how{background:rgb(255 255 255/.1);border-radius:16px;margin:22px 0 14px}
+.how summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;min-height:48px;align-items:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";font-size:22px;line-height:1}
+.how[open] summary::after{content:"−"}
+.how p{padding:0 18px 16px;margin:0;color:#e3eff2}
+.shuf{width:100%;min-height:52px;border:0;border-radius:16px;background:#fff9f5;color:#2d6b7f;font-weight:700;font-size:17px}
+.pick{font-size:14px;color:#cfe2e8;margin:18px 0 8px}
+.topics{display:flex;flex-direction:column;gap:8px}
+.topics button{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;border-radius:16px;border:1.5px solid rgb(255 255 255/.18);background:rgb(255 255 255/.06);color:#fff;font-weight:600;text-align:start}
+.topics button[aria-pressed=true]{background:rgb(255 255 255/.16);border-color:#fff}
+.topics i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px #fff9f5}
+.topics span{flex:1}
+.topics small{color:#cfe2e8;font-weight:400}
+.src{font-size:13px;color:#cfe2e8;margin-top:22px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.dhead{width:min(100%,360px);font-size:14px;color:#dbe9ed;text-align:center}
+.dbar{height:4px;border-radius:9px;background:rgb(255 255 255/.2);margin-top:8px;overflow:hidden}
+.dbar div{height:100%;background:#fff9f5;transition:width .3s}
+.flip{width:min(100%,340px);aspect-ratio:5/7;perspective:1400px;border:0;padding:0;background:none;touch-action:pan-y}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 22px 46px rgb(0 0 0/.28);overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
+.back{background:var(--c);color:#fff;padding:14px}
+.back .frame{flex:1;width:100%;border:1.5px solid color-mix(in srgb,currentColor 70%,transparent);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px}
+.back .disc{width:58%;aspect-ratio:1;border-radius:50%;background:#fff9f5;display:grid;place-items:center}
+.back .disc img{width:78%;height:auto}
+.back b{font-family:"Varela Round";font-weight:400;font-size:25px}
+.back hr{width:44px;border:0;border-top:2px solid currentColor;margin:0}
+.back span{font-size:16px}
+.back small{margin-top:auto;font-size:13px;opacity:.9}
+.front{background:#fff9f5;color:#33393b;transform:rotateY(180deg);border-top:12px solid var(--c);padding:22px 26px 18px}
+.front .lbl{font-size:14px;font-weight:700;color:var(--k)}
+.front .qt{font-family:"Varela Round";font-size:clamp(21px,2.6vw,26px);line-height:1.4;color:#2d6b7f;margin:auto 0}
+.front img{height:58px;width:auto}
+.end .qt{font-size:24px}
+.dbtns{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dbtns button{min-height:50px;border-radius:14px;border:0;font-weight:700;font-size:16px;background:rgb(255 255 255/.12);color:#fff}
+.dbtns .next{grid-column:1/-1;background:#ee826d}
+.dbtns button:disabled{opacity:.4;cursor:default}
+.hint{font-size:13px;color:#cfe2e8}
+dialog{border:0;border-radius:24px;padding:28px 26px 20px;max-width:min(92vw,400px);background:#fff9f5;color:#33393b;text-align:center}
+dialog::backdrop{background:rgb(16 37 43/.6)}
+dialog h3{font-size:24px;margin-bottom:12px}
+.breath{width:110px;height:110px;margin:6px auto 16px;border-radius:50%;background:radial-gradient(circle,#ee826d 0 30%,#dbad98 31% 60%,#a3c1c8 61%);animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1)}}
+dialog .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+dialog button{min-height:46px;padding:0 20px;border-radius:99px;border:0;font-weight:700;background:#2d6b7f;color:#fff}
+dialog button.alt{background:transparent;color:#2d6b7f;box-shadow:inset 0 0 0 2px #2d6b7f}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:820px){.why{grid-template-columns:1fr}}
+.why p{font-size:18px}
+.tip{background:var(--coral-bg);color:#fff;border-radius:24px;padding:30px}
+.tip h3{color:#fff;font-size:20px;margin-bottom:10px}
+.tip p{font-family:"Varela Round";font-size:21px;line-height:1.45;margin:0}
+
+/* ideas */
+.ideas{background:var(--sand)}
+.ideas-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:820px){.ideas-grid{grid-template-columns:1fr}}
+form{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+textarea{width:100%;min-height:120px;font:inherit;font-size:16px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);resize:vertical}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn.teal{background:var(--teal-deep);box-shadow:none}
+.notes{display:flex;flex-direction:column;gap:12px}
+.note{background:var(--panel);border-radius:16px;padding:16px 18px;border:1px solid var(--line);position:relative}
+.note small{display:block;font-weight:700;color:var(--coral);font-size:13px;margin-bottom:4px}
+.note p{margin:0}
+.note .del{position:absolute;top:6px;left:6px;border:0;background:none;width:40px;height:40px;color:var(--soft);font-size:20px}
+.pad{width:100%;height:560px;border:0;border-radius:16px;background:var(--panel);margin-bottom:12px;display:block}
+.empty{color:var(--soft);font-size:15px}
+
+/* community */
+.join{text-align:center}
+.join .lead{margin:14px auto 26px}
+.join .btn{font-size:18px;min-height:56px;padding:12px 32px}
+.small{font-size:14px;color:var(--soft);margin-top:14px}
+footer{background:var(--teal-deep);color:#d9e9ee;padding:40px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer b{font-family:"Varela Round";font-weight:400;font-size:22px;color:#fff;display:block}
+footer a{color:#fff}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="logo-mark.png" alt="" width="46" height="32">
+      <span>טל בלכר<small>ייעוץ זוגי אחרי לידה</small></span>
+    </a>
+    <nav aria-label="ניווט">
+      <a href="#tonight">מה יש לכם הערב</a><a href="#dates">הדייטים</a><a href="#questions">שאלות לשיחה</a><a href="#ideas">הרעיון שלכם</a><a href="#join">הקבוצה</a>
+    </nav>
+    <a class="tel" href="tel:+972523431476">052-3431476</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>להחזיר את הניצוץ לסלון הביתי</h1>
+      <p>שמונה דייטים לערב שבו התינוק נרדם ואתם עוד ערים. בלי בייביסיטר ובלי לצאת מהבית.</p>
+      <div class="cta-row">
+        <a class="btn" href="#tonight">לבחור דייט להערב</a>
+        <a class="btn ghost" href="#questions">שאלות לשיחה</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 560 420" role="img" aria-label="איור של סלון בערב: ספה, מנורה דולקת, שני ספלים ושמיכה על השטיח">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="0" y="0" width="560" height="420" fill="#2d6b7f"/>
+      <rect x="0" y="300" width="560" height="120" fill="#245a6b"/>
+      <!-- window -->
+      <rect x="330" y="40" width="160" height="150" rx="10" fill="#1d4a59"/>
+      <rect x="330" y="40" width="160" height="150" rx="10" fill="none" stroke="#fff9f5" stroke-width="6"/>
+      <line x1="410" y1="40" x2="410" y2="190" stroke="#fff9f5" stroke-width="5"/>
+      <line x1="330" y1="115" x2="490" y2="115" stroke="#fff9f5" stroke-width="5"/>
+      <path d="M455 68a18 18 0 1 0 12 30a15 15 0 0 1-12-30z" fill="#ffe7c2"/>
+      <circle cx="360" cy="70" r="2" fill="#fff"/><circle cx="385" cy="150" r="1.6" fill="#fff"/><circle cx="440" cy="160" r="2" fill="#fff"/><circle cx="470" cy="135" r="1.4" fill="#fff"/>
+      <!-- string lights -->
+      <path d="M20 30 Q140 80 260 30 Q380 -10 540 30" fill="none" stroke="#fff9f5" stroke-opacity=".5" stroke-width="1.5"/>
+      <g fill="#ffd48a">
+        <circle cx="60" cy="46" r="6"/><circle cx="110" cy="58" r="6"/><circle cx="160" cy="58" r="6"/><circle cx="210" cy="46" r="6"/><circle cx="300" cy="22" r="6"/><circle cx="510" cy="26" r="6"/>
+      </g>
+      <!-- lamp glow -->
+      <circle cx="90" cy="150" r="150" fill="url(#glow)"/>
+      <path d="M62 110 h56 l-12 -48 h-32z" fill="#ee826d"/>
+      <rect x="87" y="110" width="6" height="170" fill="#fff9f5"/>
+      <ellipse cx="90" cy="282" rx="30" ry="7" fill="#fff9f5"/>
+      <!-- sofa -->
+      <rect x="140" y="180" width="300" height="80" rx="26" fill="#ee826d"/>
+      <rect x="120" y="220" width="340" height="70" rx="24" fill="#e2725c"/>
+      <rect x="112" y="205" width="46" height="95" rx="20" fill="#ee826d"/>
+      <rect x="422" y="205" width="46" height="95" rx="20" fill="#ee826d"/>
+      <rect x="140" y="296" width="12" height="18" rx="3" fill="#1d4a59"/><rect x="428" y="296" width="12" height="18" rx="3" fill="#1d4a59"/>
+      <rect x="170" y="196" width="70" height="48" rx="14" fill="#dbad98" transform="rotate(-8 205 220)"/>
+      <rect x="350" y="196" width="66" height="46" rx="14" fill="#fff9f5" transform="rotate(7 383 219)"/>
+      <!-- blanket rug -->
+      <path d="M150 340 L430 330 L470 400 L110 410z" fill="#fff9f5"/>
+      <path d="M160 352 L440 342 M138 372 L452 362 M125 392 L462 383" stroke="#dbad98" stroke-width="5"/>
+      <!-- tray with mugs and bowls -->
+      <ellipse cx="290" cy="372" rx="70" ry="16" fill="#dbad98"/>
+      <path d="M248 342 h28 v24 a8 8 0 0 1 -8 8 h-12 a8 8 0 0 1 -8 -8z" fill="#2d6b7f"/>
+      <path d="M276 350 a8 8 0 0 1 0 14" fill="none" stroke="#2d6b7f" stroke-width="4"/>
+      <path d="M304 342 h28 v24 a8 8 0 0 1 -8 8 h-12 a8 8 0 0 1 -8 -8z" fill="#fff9f5" stroke="#e2725c" stroke-width="3"/>
+      <path d="M332 350 a8 8 0 0 1 0 14" fill="none" stroke="#e2725c" stroke-width="4"/>
+      <path d="M258 334 q-6 -10 0 -18 M318 334 q6 -10 0 -18" fill="none" stroke="#fff9f5" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+      <!-- baby monitor -->
+      <rect x="490" y="320" width="34" height="48" rx="8" fill="#fff9f5"/>
+      <circle cx="507" cy="338" r="8" fill="#2d6b7f"/>
+      <circle cx="507" cy="358" r="3" fill="#7fd3a6"/>
+      <path d="M528 316 q10 10 0 20 M534 310 q16 16 0 32" fill="none" stroke="#fff9f5" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>איך זה עובד</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><div><h3>עונים על שתי שאלות</h3><p>כמה כוח נשאר לכם, ומה מתחשק. אני מציעה דייט שמתאים בדיוק לערב הזה.</p></div></div>
+      <div class="step"><b>2</b><div><h3>זמן של שניכם</h3><p>מניחים את הטלפונים בצד, פותחים את הכרטיס ועושים. אחר כך מסמנים ומדרגים.</p></div></div>
+      <div class="step"><b>3</b><div><h3>מוסיפים משלכם</h3><p>יש לכם רעיון שעבד? שומרים אותו כאן, ואפשר גם לשלוח לי אותו לבנק הרעיונות.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tonight" id="tonight">
+  <div class="wrap tn">
+    <div>
+      <h2>מה יש לכם הערב?</h2>
+      <p class="lead" style="margin-top:12px">שתי שאלות קצרות, ואני אציע לכם דייט שמתאים בדיוק לערב הזה.</p>
+      <div class="ask">
+        <h3><b>1</b>כמה כוח נשאר לכם?</h3>
+        <div class="opts" id="optE" role="group" aria-label="כמה כוח נשאר"></div>
+      </div>
+      <div class="ask">
+        <h3><b>2</b>מה מתחשק לכם?</h3>
+        <div class="opts" id="optM" role="group" aria-label="מה מתחשק"></div>
+      </div>
+    </div>
+    <div class="pick-card" id="pick" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="dates">
+  <div class="wrap">
+    <h2>כרטיסי הדייטים</h2>
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="סינון לפי מה שמתחשק"></div>
+      <div class="progress" aria-live="polite"><span id="progText"></span><div class="track"><div class="fill" id="progFill"></div></div></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="qband" id="questions">
+  <div class="wrap qgrid">
+    <div>
+      <h2>30 שאלות לחיבור</h2>
+      <p class="lead">קלפי שיח לשניכם. שלושה סבבים, וכל סבב נכנס קצת יותר עמוק.</p>
+      <details class="how">
+        <summary>איך משחקים</summary>
+        <p>מושכים קלף והופכים אותו. מי שרוצה מתחיל לענות, ואז השני. מקשיבים עד הסוף, בלי לתקן ובלי לפתור. מותר לדלג על קלף, ומותר לעצור באמצע. אין תשובה נכונה, ולא צריך להסכים.</p>
+      </details>
+      <button class="shuf" data-deck="all">לערבב את כל הקלפים</button>
+      <p class="pick">או לבחור סבב:</p>
+      <div class="topics" id="topics"></div>
+      <p class="src">השאלות מבוססות על מחקר של הפסיכולוג ארתור ארון ועמיתיו (1997) על יצירת קרבה, בעיבוד חופשי ובבחירה של חלק מהשאלות.</p>
+    </div>
+    <div class="stage">
+      <div class="dhead"><span id="dcount"></span><div class="dbar"><div id="dfill"></div></div></div>
+      <button class="flip" id="flip" aria-label="להפוך את הקלף"><div class="in" id="cardIn"></div></button>
+      <div class="dbtns">
+        <button class="next" id="dnext">הקלף הבא</button>
+        <button id="dskip">מדלגים, זה לגיטימי</button>
+        <button id="dbreath">רגע לנשימה</button>
+      </div>
+      <div class="hint" id="dhint">הקישו על הקלף כדי לגלות את השאלה</div>
+    </div>
+  </div>
+  <dialog id="breathBox">
+    <h3>רגע לנשימה</h3>
+    <div class="breath" aria-hidden="true"></div>
+    <p>עוצרים רגע. אם הנושא רגיש מדי או מציף, זה בסדר.</p><p>אפשר להניח יד על היד של השני, ולנשום יחד שלוש נשימות איטיות. אחר כך ממשיכים, או עוצרים כאן להיום.</p>
+    <div class="row"><button id="bGo">ממשיכים</button><button class="alt" id="bStop">עוצרים להיום</button></div>
+  </dialog>
+</section>
+
+<section>
+  <div class="wrap why">
+    <div>
+      <h2>למה זה עובד?</h2>
+      <p style="margin-top:20px">כיועצת זוגית, אני רואה שוב ושוב זוגות שנופלים למלכוד של <b>"הכל או כלום"</b>. אם לא יוצאים למסעדה יוקרתית, זה לא נחשב דייט.</p>
+      <p>הכוח של הדייטים הביתיים הוא <b>בזמינות</b>. כשמורידים את הלחץ של "לצאת", יש מקום לשיחה אמיתית ולקרבה פיזית שמגיעות בטבעיות.</p>
+    </div>
+    <div class="tip">
+      <h3>טיפ שלי</h3>
+      <p>תשאירו את הטלפונים בסלון כשאתם נכנסים לחדר השינה או למטבח. הנוכחות המלאה שלכם היא המתנה הכי גדולה שאפשר לתת אחד לשנייה.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ideas" id="ideas">
+  <div class="wrap ideas-grid">
+    <div>
+      <h2>יש לכם רעיון משלכם?</h2>
+      <p class="lead" style="margin-top:14px">כתבו דייט שמתאים בדיוק לכם. הוא יישמר כאן, בדפדפן שלכם. רוצים לשתף זוגות אחרים? הוסיפו אותו ללוח הרעיונות המשותף.</p>
+      <form id="ideaForm">
+        <label for="idea" class="tag">הרעיון שלנו</label>
+        <textarea id="idea" placeholder="למשל: ארוחת בוקר במיטה בשבת, לפני שהתינוק מתעורר"></textarea>
+        <div class="form-row">
+          <button class="btn teal" type="submit">לשמור את הרעיון</button>
+          <a class="btn" id="sendIdea" href="https://padlet.com/talblecher1979/padlet-ixgwanetubs2xb0f">לשתף בלוח המשותף</a>
+        </div>
+        <p class="small" id="copied" aria-live="polite" style="margin:0"></p>
+      </form>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">לוח הרעיונות המשותף</h3>
+      <div id="padEmbed"></div>
+      <div class="notes" id="notes"></div>
+      <a class="btn teal" style="margin-top:16px;width:100%" href="https://padlet.com/talblecher1979/padlet-ixgwanetubs2xb0f">לפתוח את הלוח המשותף</a>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <h2>רוצים עוד השראה לזוגיות?</h2>
+    <p class="lead">אני מזמינה אתכם לקבוצת הווטסאפ השקטה שלי, <b>"מדברים זוגיות"</b>. פעם בשבוע מגיעה הודעה אחת עם רעיון, כלי או טיפ לחיזוק הקשר.</p>
+    <a class="btn" href="https://chat.whatsapp.com/LApBL4Mac1gLEsl7CnKMgH">להצטרפות לקבוצה</a>
+    <p class="small">מוקדש לכל הזוגות שהפכו להורים, ורוצים למצוא שוב את הזמן של שניהם.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>טל בלכר</b>ייעוץ זוגי אחרי לידה</div>
+    <div class="links">
+      <a href="tel:+972523431476">052-3431476</a>
+      <a href="https://wa.me/972523431476">ווטסאפ</a>
+      <a href="https://www.instagram.com/tal_blecher">אינסטגרם</a>
+    </div>
+    <div>© 2026 כל הזכויות שמורות לטל בלכר</div>
+  </div>
+</footer>
+
+<script>
+{
+const icons={
+bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 14 10"/>',
+pot:'<path d="M5 10h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"/><path d="M3 10h18M12 10V4l3 2"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+camera:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',
+film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v4M13 5v4M18 5v4"/>',
+plane:'<path d="M2 14l20-8-6 14-4-6z"/><path d="M12 14l10-8"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`;
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
+
+const moodTxt=d=>d.m.map(k=>MO.find(x=>x[0]===k)[1]).join(' · ');
+const enTxt=d=>['','גם כשאין כוח','קצת כוח','כשיש כוח'][d.e];
+
+const dates=[
+{id:'spa',e:1,m:['rest'],icon:'leaf',tag:'רגיעה',title:'ספא: חמש דקות של שקט',time:'20 דקות',x:14,y:70,
+ desc:'מגע שלא קשור לטיפול בתינוק. פשוט להרגיש את הגוף.',
+ box:'<h4>מה עושים</h4><p>עשר דקות עיסוי כפות רגליים או כתפיים לכל אחד. שמן או קרם, מוזיקה שקטה, אור עמום.</p><p><b>בונוס:</b> מדברים על התחושה בגוף. איפה העומס יושב אצלכם עכשיו?</p>'},
+{id:'questions',e:1,m:['talk'],icon:'chat',tag:'שיחה',title:'30 שאלות לחיבור',time:'45 דקות',x:24,y:86,
+ desc:'שיחה שעוקפת את הלוגיסטיקה ונכנסת למה שבאמת קורה אצלכם.',
+ box:'<p>שאלה אחת בכל פעם, בשלושה סבבים שהולכים ומעמיקים. אפשר לעצור באמצע ולהמשיך מחר.</p>',
+ action:'<a class="btn teal q-open" href="#questions">לפתוח את הקלפים</a>'},
+{id:'capsule',e:1,m:['talk'],icon:'camera',tag:'שיחה',title:'קפסולת זמן דיגיטלית',time:'40 דקות',x:21,y:58,
+ desc:'להיזכר במי שהייתם לפני שהפכתם להורים.',
+ box:'<h4>מה עושים</h4><p>גוללים יחד בתמונות מלפני ההורות: טיולים, חתונה, סתם ערבים.</p><p><b>בונוס:</b> כל אחד בוחר תמונה אהובה של השני ומספר למה דווקא היא.</p>'},
+{id:'movie',e:1,m:['rest','laugh'],icon:'film',tag:'כיף',title:'ערב קולנוע נוסטלגי',time:'שעתיים',x:34,y:30,
+ desc:'בריחה לעולם אחר בלי לצאת מהשמיכה.',
+ box:'<h4>מה עושים</h4><p>בוחרים סרט שעושה טוב ששניכם אוהבים, או סרט שראיתם יחד בהתחלה.</p><p><b>בונוס:</b> משתפים זיכרון מסרט שראיתם בתחילת הקשר.</p>'},
+{id:'games',e:2,m:['laugh'],icon:'dice',tag:'כיף',title:'תחרות מתוקה',time:'שעה',x:42,y:24,
+ desc:'צחוק וקלילות בתוך הרצינות של ההורות.',
+ box:'<h4>מה עושים</h4><p>טאקי, קלפים או כל משחק שיש בבית. קובעים פרס קטן מראש: מי שמפסיד מכין קפה מחר בבוקר.</p>'},
+{id:'fondue',e:1,m:['eat','laugh'],icon:'pot',tag:'אוכל',title:'סדנת פונדו וסמורס',time:'שעה',x:64,y:36,
+ desc:'מתוק בלב בלי ללכלך את כל המטבח.',
+ box:'<h4>פונדו שוקולד</h4><p><b>מצרכים:</b> 200 גרם שוקולד, חצי כוס שמנת, פירות חתוכים.</p><p><b>הכנה:</b> מחממים במיקרו בפולסים של 30 שניות ומערבבים בין פולס לפולס.</p><h4 style="margin-top:12px">סמורס ביתי</h4><p><b>מצרכים:</b> ביסקוויטים, מרשמלו, קוביות שוקולד.</p><p><b>הכנה:</b> מניחים בין שני ביסקוויטים ומחממים במיקרו כ-15 שניות.</p>'},
+{id:'vision',e:2,m:['talk'],icon:'plane',tag:'כיף',title:'לוח חזון לחופשה',time:'שעה',x:80,y:46,
+ desc:'מתכננים יחד משהו לעתיד, וזה מייצר תקווה.',
+ box:'<h4>מתכננים את החופשה הראשונה לבד</h4><p>אוספים תמונות, מקומות ורעיונות ללוח משותף, גם אם הנסיעה עוד רחוקה.</p><p><b>למה זה חשוב?</b> לתכנן יחד זה לא רק היעד. זה לשאוף למשהו ולצפות לו ביחד.</p>'},
+{id:'picnic',e:3,m:['eat','talk'],icon:'bowl',tag:'אוכל',title:'פיקניק שטיח ומרק עגבניות',time:'שעה וחצי',x:86,y:88,
+ desc:'שמיכה על רצפת הסלון, נרות, והמרק הכי מבוקש אצלנו בבית.',
+ box:'<h4>מרק עגבניות</h4><p><b>מצרכים:</b> 3 בצלים, 15 עגבניות בשלות, בזיליקום, שום, סוכר חום, מלח ופלפל.</p><ol><li>מזהיבים את הבצל.</li><li>מוסיפים עגבניות ותבלינים.</li><li>מבשלים כחצי שעה וטוחנים.</li></ol>'}];
+
+const Q=[
+['אם הייתם יכולים להזמין כל אדם בעולם לארוחת ערב, את מי הייתם בוחרים?','האם הייתם רוצים להיות מפורסמים? באיזה תחום?','לפני שיחת טלפון, אתם מתרגלים מה תגידו? למה?','איך נראה אצלכם יום מושלם?','מתי שרתם לעצמכם בפעם האחרונה? ולמישהו אחר?','אם הייתם חיים עד 90, והייתם יכולים לשמור על הגוף או על הראש של גיל 30 בשישים השנים האחרונות, מה הייתם בוחרים?','מצאו שלושה דברים ששניכם חולקים.','על מה אתם הכי אסירי תודה בחיים שלכם?','אם הייתם יכולים לשנות דבר אחד באופן שבו גדלתם, מה זה היה?','קחו ארבע דקות וספרו את סיפור החיים שלכם, בכמה שיותר פרטים.'],
+['אם כדור בדולח היה יכול לגלות לכם אמת אחת על עצמכם, על החיים או על העתיד, מה הייתם רוצים לדעת?','יש משהו שאתם חולמים לעשות כבר הרבה זמן? למה עוד לא עשיתם אותו?','מה ההישג הכי גדול שלכם בחיים?','מה הכי חשוב לכם בחברות?','מה הזיכרון הכי יקר לכם?','אם הייתם יודעים שנשארה לכם שנה אחת, מה הייתם משנים באופן שבו אתם חיים עכשיו?','מה חברות אומרת לכם?','איזה מקום יש לאהבה ולחיבה בחיים שלכם?','תורו בתורות: כל אחד אומר תכונה טובה של השני. חמש תכונות לכל אחד.','עד כמה המשפחה שלכם הייתה קרובה וחמה? האם הילדות שלכם הייתה מאושרת יותר משל אחרים?'],
+['כל אחד אומר שלושה משפטים נכונים שמתחילים ב"אנחנו". למשל: "אנחנו שנינו מרגישים..."','מה חשוב שבן או בת הזוג שלכם יידעו עליכם עכשיו?','ספרו לשני מה אתם אוהבים בו. היו כנים, ותגידו דברים שאולי לא הייתם אומרים בדרך כלל.','שתפו רגע מביך מהחיים שלכם.','מתי בכיתם בפעם האחרונה מול מישהו? ולבד?','ספרו לשני משהו שאתם כבר אוהבים בו.','מה, לדעתכם, רציני מדי בשביל לצחוק עליו?','הבית עולה באש וכולם בטוחים. יש זמן להציל חפץ אחד. מה הייתם לוקחים, ולמה?','שתפו בעיה אישית ושאלו איך השני היה מתמודד איתה. בקשו ממנו גם לשקף לכם איך נראה שאתם מרגישים לגביה.','מה למדתם על השני היום שלא ידעתם?']];
+
+const KEY='tb-dates-v1';
+let st={done:{},rate:{},ideas:[],deck:'0',pos:0,order:null,filter:'all'};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const EN=[[1,'מעט','בקושי מחזיקים עיניים'],[2,'קצת','אפשר משהו קטן'],[3,'יש כוח','בא לנו להשקיע']];
+const MO=[['talk','לדבר'],['laugh','לצחוק'],['rest','לנוח'],['eat','לאכול משהו טוב']];
+const WHY={talk:'בשביל שיחה',laugh:'בשביל צחוק',rest:'בשביל מנוחה',eat:'בשביל משהו טעים'};
+function ranked(){
+  const E=st.en,M=st.mo;
+  return dates.map(d=>({d,sc:(d.m.includes(M)?4:0)+(d.e<=E?2-Math.abs(E-d.e)*.6:-5)+(st.done[d.id]?-.3:0)})).sort((a,b)=>b.sc-a.sc).map(x=>x.d);
+}
+function drawTonight(){
+  $('optE').innerHTML=EN.map(([v,t,sub])=>`<button data-en="${v}" aria-pressed="${st.en===v}">${t}<small>${sub}</small></button>`).join('');
+  $('optM').innerHTML=MO.map(([v,t])=>`<button data-mo="${v}" aria-pressed="${st.mo===v}">${t}</button>`).join('');
+  const P=$('pick');
+  if(!st.en||!st.mo){P.innerHTML=`<div class="wait"><img src="logo-mark.png" alt="">${!st.en&&!st.mo?'בחרו תשובה לשתי השאלות, וההצעה תופיע כאן.':'עוד שאלה אחת, וההצעה תופיע כאן.'}</div>`;return}
+  const list=ranked(),d=list[(st.alt||0)%list.length],E=EN.find(x=>x[0]===st.en);
+  const fit=d.m.includes(st.mo)?`מתאים לערב עם ${E[1]==='יש כוח'?'כוח':E[1]+' כוח'}, ${WHY[st.mo]}`:`לא בדיוק ${MO.find(x=>x[0]===st.mo)[1]}, אבל מתאים לכוח שיש לכם`;
+  P.innerHTML=`<div class="fit">ההצעה שלי להערב · ${fit}</div><div class="ico">${svg(d.icon)}</div><h3>${d.title}</h3><p>${d.desc}</p><p style="font-size:15px">זמן: ${d.time}</p>
+  <div class="pick-actions"><button class="btn" data-go="${d.id}">לכרטיס המלא</button><button class="btn line" id="altBtn">תנו לנו אחר</button></div>`;
+  P.classList.remove('pop');void P.offsetWidth;P.classList.add('pop');
+}
+function drawChips(){
+  if(st.filter!=='all'&&!MO.some(x=>x[0]===st.filter))st.filter='all';
+  const opts=[['all','הכל'],...MO];
+  $('chips').innerHTML=opts.map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${st.filter===k}">${v}</button>`).join('');
+}
+function drawCards(){
+  const list=dates.filter(d=>st.filter==='all'||d.m.includes(st.filter));
+  $('grid').innerHTML=list.map(d=>{
+    const r=st.rate[d.id]||0,done=!!st.done[d.id];
+    return `<article class="card" id="d-${d.id}">
+      <div class="top"><div class="ico">${svg(d.icon)}</div><div><div class="tag">${moodTxt(d)} · ${enTxt(d)}</div><h3>${d.title}</h3></div></div>
+      <div class="body"><div class="meta"><span>זמן: ${d.time}</span></div><p>${d.desc}</p><div class="box">${d.box}</div>${d.action||''}</div>
+      <div class="foot">
+        <button class="check" data-done="${d.id}" aria-pressed="${done}"><i>${done?'✓':''}</i>${done?'עשינו!':'סמנו כשעשיתם'}</button>
+        <div class="hearts" role="group" aria-label="דירוג">${[1,2,3,4,5].map(n=>`<button data-rate="${d.id}" data-n="${n}" class="${n<=r?'on':''}" aria-label="${n} מתוך 5" aria-pressed="${n<=r}">${heart}</button>`).join('')}</div>
+      </div></article>`}).join('');
+  const n=dates.filter(d=>st.done[d.id]).length;
+  $('progText').textContent=`עשיתם ${n} מתוך ${dates.length}`;
+  $('progFill').style.width=(n/dates.length*100)+'%';
+}
+const RN=['סבב ראשון: היכרות','סבב שני: עומק','סבב שלישי: קרבה'];
+const RC=[['#dbad98','#b9775c','#24505e'],['#ee826d','#d0604a','#fff'],['#2d6b7f','#2d6b7f','#fff']];
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function setDeck(k){
+  st.deck=k;st.pos=0;
+  st.order=k==='all'?mix(Q.flatMap((s,r)=>s.map((_,i)=>[r,i]))):Q[+k].map((_,i)=>[+k,i]);
+  flipped=false;drawDeck();save();
+}
+let flipped=false;
+function drawDeck(){
+  if(!st.order||!st.order.length){st.deck='0';st.pos=0;st.order=Q[0].map((_,i)=>[0,i])}
+  $('topics').innerHTML=RN.map((t,i)=>`<button data-deck="${i}" aria-pressed="${st.deck===String(i)}"><i style="background:${RC[i][0]}"></i><span>${t}</span><small>${Q[i].length} קלפים</small></button>`).join('');
+  const total=st.order.length,end=st.pos>=total,name=st.deck==='all'?'כל הקלפים':RN[+st.deck];
+  $('dcount').textContent=end?`${name} · סיימתם`:`${name} · ${st.pos+1} מתוך ${total}`;
+  $('dfill').style.width=(Math.min(st.pos+1,total)/total*100)+'%';
+  const f=$('flip');
+  if(end){
+    f.classList.add('open');
+    $('cardIn').innerHTML=`<div class="face back"></div><div class="face front end" style="--c:#a3c1c8;--k:#2d6b7f"><div class="lbl">${name}</div><div class="qt">סיימתם את הקלפים.<br>מה הייתה השאלה שהכי נגעה בכם?</div><img src="logo.png" alt="טל בלכר, ייעוץ זוגי"></div>`;
+    $('dnext').textContent='להתחיל מחדש';$('dskip').disabled=true;$('dhint').textContent='';
+    return;
+  }
+  const [r,i]=st.order[st.pos],[c,k,t]=RC[r];
+  f.classList.toggle('open',flipped);
+  $('cardIn').innerHTML=`<div class="face back" style="--c:${c};color:${t}"><div class="frame"><div class="disc"><img src="logo-mark.png" alt=""></div><b>30 שאלות לחיבור</b><hr><span>${RN[r]}</span><small>הקישו כדי להפוך</small></div></div>
+  <div class="face front" style="--c:${c};--k:${k}"><div class="lbl">${RN[r]}</div><div class="qt">${Q[r][i]}</div><img src="logo.png" alt="טל בלכר, ייעוץ זוגי"></div>`;
+  $('dnext').textContent='הקלף הבא';$('dskip').disabled=false;
+  $('dhint').textContent=flipped?'אפשר גם להחליק את הקלף הצידה':'הקישו על הקלף כדי לגלות את השאלה';
+}
+function nextCard(){if(st.pos>=st.order.length){setDeck(st.deck);return}st.pos++;flipped=false;drawDeck();save()}
+const sample=[['זוג מהקהילה','דייט מרפסת: נרות, אוכל שמזמינים, מוניטור ביד, ויושבים בחוץ כאילו יצאנו.'],['זוג מהקהילה','אנחנו מאוד אוהבים לראות סרטים בסלון. כל פעם מישהו אחר בוחר. לא תמיד מצליחים, אבל מאוד נהנים.']];
+function drawNotes(){
+  const mine=st.ideas.map((t,i)=>`<div class="note"><small>הרעיון שלכם</small><p>${esc(t)}</p><button class="del" data-del="${i}" aria-label="מחיקת הרעיון">×</button></div>`);
+  const theirs=sample.map(([w,t])=>`<div class="note"><small>${w}</small><p>${t}</p></div>`);
+  $('notes').innerHTML=[...mine,...theirs].join('');
+}
+function updateSend(){}
+$('sendIdea').addEventListener('click',()=>{const t=$('idea').value.trim();if(!t)return;try{navigator.clipboard.writeText(t).then(()=>{$('copied').textContent='העתקנו את הרעיון שלכם. בלוח אפשר פשוט להדביק אותו.'}).catch(()=>{})}catch(e){}});
+if(!/claude|anthropic|usercontent/.test(location.hostname)&&location.protocol.startsWith('http')){$('padEmbed').innerHTML='<iframe class="pad" title="לוח הרעיונות המשותף" src="https://padlet.com/embed/ixgwanetubs2xb0f" allow="camera;microphone;geolocation"></iframe>';$('notes').hidden=true}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.go){const c=$('d-'+b.dataset.go);if(!c){st.filter='all';drawChips();drawCards()}const el=$('d-'+b.dataset.go);el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+  else if(b.dataset.en){st.en=+b.dataset.en;st.alt=0;drawTonight();save()}
+  else if(b.dataset.mo){st.mo=b.dataset.mo;st.alt=0;drawTonight();save()}
+  else if(b.id==='altBtn'){st.alt=(st.alt||0)+1;drawTonight();save()}
+  else if(b.dataset.f){st.filter=b.dataset.f;drawChips();drawCards();save()}
+  else if(b.dataset.done){st.done[b.dataset.done]=!st.done[b.dataset.done];drawCards();save()}
+  else if(b.dataset.rate){const id=b.dataset.rate,n=+b.dataset.n;st.rate[id]=st.rate[id]===n?0:n;drawCards();save()}
+  else if(b.dataset.deck){setDeck(b.dataset.deck);if(innerWidth<820)$('flip').scrollIntoView({block:'center'})}
+  else if(b.dataset.del){st.ideas.splice(+b.dataset.del,1);drawNotes();save()}
+});
+$('flip').addEventListener('click',()=>{const f=$('flip');if(f._sw){f._sw=0;return}if(st.pos>=st.order.length)return;flipped=!flipped;drawDeck()});
+$('dnext').addEventListener('click',nextCard);
+$('dskip').addEventListener('click',()=>{const c=st.order.splice(st.pos,1)[0];st.order.push(c);flipped=false;drawDeck();save()});
+$('dbreath').addEventListener('click',()=>{try{$('breathBox').showModal()}catch(e){$('breathBox').setAttribute('open','')}});
+$('bGo').addEventListener('click',()=>$('breathBox').close());
+$('bStop').addEventListener('click',()=>{$('breathBox').close();flipped=false;drawDeck()});
+{let x0=null;const f=$('flip');f.addEventListener('pointerdown',e=>{x0=e.clientX});f.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>60&&flipped){f._sw=1;nextCard()}x0=null})}
+addEventListener('keydown',e=>{if(!e.target.closest||e.target.closest('textarea,input,dialog'))return;const r=$('questions').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowLeft')nextCard()});
+$('ideaForm').addEventListener('submit',e=>{e.preventDefault();const t=$('idea').value.trim();if(!t)return;st.ideas.unshift(t);$('idea').value='';updateSend();drawNotes();save()});
+$('idea').addEventListener('input',updateSend);
+addEventListener('claude:export',e=>e.detail.setRows('#grid',dates.map(d=>({'דייט':d.title,'מתאים ל':moodTxt(d),'כוח':enTxt(d),'זמן':d.time,'עשינו':st.done[d.id]?'כן':'לא','דירוג':st.rate[d.id]||''}))));
+
+drawTonight();drawChips();drawCards();drawDeck();drawNotes();updateSend();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
