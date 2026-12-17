@@ -241,7 +241,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
   <div class="wrap">
     <div>
       <h1>להחזיר את הניצוץ לסלון הביתי</h1>
-      <p>שמונה דייטים לערב שבו התינוק נרדם ואתם עוד ערים. בלי בייביסיטר ובלי לצאת מהבית.</p>
+      <p>תשעה דייטים לערב שבו התינוק נרדם ואתם עוד ערים. בלי בייביסיטר ובלי לצאת מהבית.</p>
       <div class="cta-row">
         <a class="btn" href="#tonight">לבחור דייט להערב</a>
         <a class="btn ghost" href="#questions">שאלות לשיחה</a>
@@ -318,7 +318,7 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
         <div class="opts" id="optE" role="group" aria-label="כמה כוח נשאר"></div>
       </div>
       <div class="ask">
-        <h3><b>2</b>מה מתחשק לכם?</h3>
+        <h3><b>2</b>מה מתחשק לכם? <small style="font-weight:400;font-size:.75em;opacity:.75">(אפשר לבחור כמה)</small></h3>
         <div class="opts" id="optM" role="group" aria-label="מה מתחשק"></div>
       </div>
     </div>
@@ -439,6 +439,7 @@ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
 camera:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',
 film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v4M13 5v4M18 5v4"/>',
 plane:'<path d="M2 14l20-8-6 14-4-6z"/><path d="M12 14l10-8"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
 dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`;
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
@@ -447,7 +448,7 @@ const moodTxt=d=>d.m.map(k=>MO.find(x=>x[0]===k)[1]).join(' · ');
 const enTxt=d=>['','גם כשאין כוח','קצת כוח','כשיש כוח'][d.e];
 
 const dates=[
-{id:'spa',e:1,m:['rest'],icon:'leaf',tag:'רגיעה',title:'ספא: חמש דקות של שקט',time:'20 דקות',x:14,y:70,
+{id:'spa',e:1,m:['rest','spark'],icon:'leaf',tag:'רגיעה',title:'ספא: חמש דקות של שקט',time:'20 דקות',x:14,y:70,
  desc:'מגע שלא קשור לטיפול בתינוק. פשוט להרגיש את הגוף.',
  box:'<h4>מה עושים</h4><p>עשר דקות עיסוי כפות רגליים או כתפיים לכל אחד. שמן או קרם, מוזיקה שקטה, אור עמום.</p><p><b>בונוס:</b> מדברים על התחושה בגוף. איפה העומס יושב אצלכם עכשיו?</p>'},
 {id:'questions',e:1,m:['talk'],icon:'chat',tag:'שיחה',title:'30 שאלות לחיבור',time:'45 דקות',x:24,y:86,
@@ -469,6 +470,9 @@ const dates=[
 {id:'vision',e:2,m:['talk'],icon:'plane',tag:'כיף',title:'לוח חזון לחופשה',time:'שעה',x:80,y:46,
  desc:'מתכננים יחד משהו לעתיד, וזה מייצר תקווה.',
  box:'<h4>מתכננים את החופשה הראשונה לבד</h4><p>אוספים תמונות, מקומות ורעיונות ללוח משותף, גם אם הנסיעה עוד רחוקה.</p><p><b>למה זה חשוב?</b> לתכנן יחד זה לא רק היעד. זה לשאוף למשהו ולצפות לו ביחד.</p>'},
+{id:'dance',e:2,m:['spark'],icon:'music',tag:'קרבה',title:'סלואו בסלון',time:'30 דקות',
+ desc:'השירים מההתחלה שלכם, אור עמום, וקצת קרבה בלי שום מטרה.',
+ box:'<h4>מה עושים</h4><p>כל אחד בוחר שלושה שירים מהתקופה שהכרתם. מעמעמים את האור, מזיזים את השולחן ורוקדים סלואו בסלון, גם אם בהתחלה זה קצת מביך.</p><p><b>בונוס:</b> כל אחד מספר מה הוא זוכר מהפעם הראשונה ששמעתם יחד את השיר שבחר.</p>'},
 {id:'picnic',e:3,m:['eat','talk'],icon:'bowl',tag:'אוכל',title:'פיקניק שטיח ומרק עגבניות',time:'שעה וחצי',x:86,y:88,
  desc:'שמיכה על רצפת הסלון, נרות, והמרק הכי מבוקש אצלנו בבית.',
  box:'<h4>מרק עגבניות</h4><p><b>מצרכים:</b> 3 בצלים, 15 עגבניות בשלות, בזיליקום, שום, סוכר חום, מלח ופלפל.</p><ol><li>מזהיבים את הבצל.</li><li>מוסיפים עגבניות ותבלינים.</li><li>מבשלים כחצי שעה וטוחנים.</li></ol>'}];
@@ -481,24 +485,26 @@ const Q=[
 const KEY='tb-dates-v1';
 let st={done:{},rate:{},ideas:[],deck:'0',pos:0,order:null,filter:'all'};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!Array.isArray(st.mo))st.mo=st.mo?[st.mo]:[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const EN=[[1,'מעט','בקושי מחזיקים עיניים'],[2,'קצת','אפשר משהו קטן'],[3,'יש כוח','בא לנו להשקיע']];
-const MO=[['talk','לדבר'],['laugh','לצחוק'],['rest','לנוח'],['eat','לאכול משהו טוב']];
-const WHY={talk:'בשביל שיחה',laugh:'בשביל צחוק',rest:'בשביל מנוחה',eat:'בשביל משהו טעים'};
+const MO=[['talk','לדבר'],['laugh','לצחוק'],['rest','לנוח'],['eat','לאכול משהו טוב'],['spark','להכניס קצת אש']];
+const WHY={talk:'בשביל שיחה',laugh:'בשביל צחוק',rest:'בשביל מנוחה',eat:'בשביל משהו טעים',spark:'בשביל קצת אש'};
 function ranked(){
   const E=st.en,M=st.mo;
-  return dates.map(d=>({d,sc:(d.m.includes(M)?4:0)+(d.e<=E?2-Math.abs(E-d.e)*.6:-5)+(st.done[d.id]?-.3:0)})).sort((a,b)=>b.sc-a.sc).map(x=>x.d);
+  return dates.map(d=>({d,sc:d.m.filter(k=>M.includes(k)).length*4+(d.e<=E?2-Math.abs(E-d.e)*.6:-5)+(st.done[d.id]?-.3:0)})).sort((a,b)=>b.sc-a.sc).map(x=>x.d);
 }
 function drawTonight(){
   $('optE').innerHTML=EN.map(([v,t,sub])=>`<button data-en="${v}" aria-pressed="${st.en===v}">${t}<small>${sub}</small></button>`).join('');
-  $('optM').innerHTML=MO.map(([v,t])=>`<button data-mo="${v}" aria-pressed="${st.mo===v}">${t}</button>`).join('');
+  $('optM').innerHTML=MO.map(([v,t])=>`<button data-mo="${v}" aria-pressed="${st.mo.includes(v)}">${t}</button>`).join('');
   const P=$('pick');
-  if(!st.en||!st.mo){P.innerHTML=`<div class="wait"><img src="logo-mark.png" alt="">${!st.en&&!st.mo?'בחרו תשובה לשתי השאלות, וההצעה תופיע כאן.':'עוד שאלה אחת, וההצעה תופיע כאן.'}</div>`;return}
+  if(!st.en||!st.mo.length){P.innerHTML=`<div class="wait"><img src="logo-mark.png" alt="">${!st.en&&!st.mo.length?'בחרו תשובה לשתי השאלות, וההצעה תופיע כאן.':'עוד שאלה אחת, וההצעה תופיע כאן.'}</div>`;return}
   const list=ranked(),d=list[(st.alt||0)%list.length],E=EN.find(x=>x[0]===st.en);
-  const fit=d.m.includes(st.mo)?`מתאים לערב עם ${E[1]==='יש כוח'?'כוח':E[1]+' כוח'}, ${WHY[st.mo]}`:`לא בדיוק ${MO.find(x=>x[0]===st.mo)[1]}, אבל מתאים לכוח שיש לכם`;
+  const hit=st.mo.filter(k=>d.m.includes(k));
+  const fit=hit.length?`מתאים לערב עם ${E[1]==='יש כוח'?'כוח':E[1]+' כוח'}, ${hit.map(k=>WHY[k]).join(' ו')}`:`לא בדיוק מה שבחרתם, אבל מתאים לכוח שיש לכם`;
   P.innerHTML=`<div class="fit">ההצעה שלי להערב · ${fit}</div><div class="ico">${svg(d.icon)}</div><h3>${d.title}</h3><p>${d.desc}</p><p style="font-size:15px">זמן: ${d.time}</p>
   <div class="pick-actions"><button class="btn" data-go="${d.id}">לכרטיס המלא</button><button class="btn line" id="altBtn">תנו לנו אחר</button></div>`;
   P.classList.remove('pop');void P.offsetWidth;P.classList.add('pop');
@@ -552,7 +558,7 @@ function drawDeck(){
   $('dnext').textContent='הקלף הבא';$('dskip').disabled=false;
   $('dhint').textContent=flipped?'אפשר גם להחליק את הקלף הצידה':'הקישו על הקלף כדי לגלות את השאלה';
 }
-function nextCard(){if(st.pos>=st.order.length){setDeck(st.deck);return}st.pos++;flipped=false;drawDeck();save()}
+function nextCard(){if(st.pos>=st.order.length){setDeck(st.deck);return}st.pos++;flipped=st.pos<st.order.length;drawDeck();save()}
 const sample=[['זוג מהקהילה','דייט מרפסת: נרות, אוכל שמזמינים, מוניטור ביד, ויושבים בחוץ כאילו יצאנו.'],['זוג מהקהילה','אנחנו מאוד אוהבים לראות סרטים בסלון. כל פעם מישהו אחר בוחר. לא תמיד מצליחים, אבל מאוד נהנים.']];
 function drawNotes(){
   const mine=st.ideas.map((t,i)=>`<div class="note"><small>הרעיון שלכם</small><p>${esc(t)}</p><button class="del" data-del="${i}" aria-label="מחיקת הרעיון">×</button></div>`);
@@ -567,7 +573,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.go){const c=$('d-'+b.dataset.go);if(!c){st.filter='all';drawChips();drawCards()}const el=$('d-'+b.dataset.go);el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
   else if(b.dataset.en){st.en=+b.dataset.en;st.alt=0;drawTonight();save()}
-  else if(b.dataset.mo){st.mo=b.dataset.mo;st.alt=0;drawTonight();save()}
+  else if(b.dataset.mo){const v=b.dataset.mo;st.mo=st.mo.includes(v)?st.mo.filter(k=>k!==v):[...st.mo,v];st.alt=0;drawTonight();save()}
   else if(b.id==='altBtn'){st.alt=(st.alt||0)+1;drawTonight();save()}
   else if(b.dataset.f){st.filter=b.dataset.f;drawChips();drawCards();save()}
   else if(b.dataset.done){st.done[b.dataset.done]=!st.done[b.dataset.done];drawCards();save()}
@@ -577,7 +583,7 @@ document.addEventListener('click',e=>{
 });
 $('flip').addEventListener('click',()=>{const f=$('flip');if(f._sw){f._sw=0;return}if(st.pos>=st.order.length)return;flipped=!flipped;drawDeck()});
 $('dnext').addEventListener('click',nextCard);
-$('dskip').addEventListener('click',()=>{const c=st.order.splice(st.pos,1)[0];st.order.push(c);flipped=false;drawDeck();save()});
+$('dskip').addEventListener('click',()=>{const c=st.order.splice(st.pos,1)[0];st.order.push(c);flipped=true;drawDeck();save()});
 $('dbreath').addEventListener('click',()=>{try{$('breathBox').showModal()}catch(e){$('breathBox').setAttribute('open','')}});
 $('bGo').addEventListener('click',()=>$('breathBox').close());
 $('bStop').addEventListener('click',()=>{$('breathBox').close();flipped=false;drawDeck()});
@@ -593,7 +599,7 @@ const dt=id=>(dates.find(d=>d.id===id)||{}).title||id;
 document.addEventListener('click',e=>{
   const b=e.target.closest('a,button');if(!b)return;
   const h=b.getAttribute('href')||'';
-  if(b.dataset.en||b.dataset.mo){if(st.en&&st.mo)track(`tonight/${st.en}-${st.mo}`,`שאלון: ${['','מעט כוח','קצת כוח','יש כוח'][st.en]} · ${MO.find(x=>x[0]===st.mo)[1]}`)}
+  if(b.dataset.en||b.dataset.mo){if(st.en&&st.mo.length){const ms=MO.filter(x=>st.mo.includes(x[0]));track(`tonight/${st.en}-${ms.map(x=>x[0]).join('+')}`,`שאלון: ${['','מעט כוח','קצת כוח','יש כוח'][st.en]} · ${ms.map(x=>x[1]).join(' + ')}`)}}
   else if(b.id==='altBtn')track('tonight/another','שאלון: תנו לנו אחר');
   else if(b.dataset.go&&b.closest('#pick'))track('tonight/open-card',`שאלון: לכרטיס המלא (${dt(b.dataset.go)})`);
   else if(b.id==='flip'){if(flipped&&st.pos<st.order.length)track(`cards/flip-round-${st.order[st.pos][0]+1}`,`קלף נהפך: ${RN[st.order[st.pos][0]]}`)}
